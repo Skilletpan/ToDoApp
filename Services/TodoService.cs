@@ -13,8 +13,8 @@ public class TodoService(IConfiguration configuration, ILogger<TodoService> logg
 
         // Build SQL statement and execute command
         var sql = dto.ID == null
-            ? "INSERT INTO Todos (id, name, status, created) VALUES (UUID(), @Name, @Status, NOW());"
-            : "UPDATE Todos SET name = @Name, status = @Status, updated = NOW() WHERE id = @ID;";
+            ? "INSERT INTO Todos (name, status) VALUES (@Name, @Status);"
+            : "UPDATE Todos SET name = @Name, status = @Status WHERE id = @ID;";
 
         return await Execute(sql, dto);
     }
