@@ -8,7 +8,7 @@ namespace ToDoApp.Models;
 /// <param name="id">The unique identifier of the Model item.</param>
 /// <param name="created">The date and time when the Model item was created.</param>
 /// <param name="updated">The date and time when the Model item was last updated.</param>
-public abstract class BaseModel(Guid id, DateTime created, DateTime? updated = null)
+public abstract class BaseModel(Guid id, DateTime created, DateTime updated)
 {
     /// <summary>
     /// The unique identifier of the Model item.
@@ -23,12 +23,7 @@ public abstract class BaseModel(Guid id, DateTime created, DateTime? updated = n
     /// <summary>
     /// The date and time when the Model item was last updated.
     /// </summary>
-    public DateTime? Updated { get; } = updated;
-
-    /// <summary>
-    /// The date and time when the Model item was last changed (created or updated).
-    /// </summary>
-    public DateTime Changed => Updated ?? Created;
+    public readonly DateTime Updated = updated;
 
     /// <summary>
     /// Creates a writable DTO representation of the Model item with the current values.

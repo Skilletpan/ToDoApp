@@ -11,7 +11,7 @@ namespace ToDoApp.Models;
 /// <param name="status">The status of the Todo item.</param>
 /// <param name="created">The date and time when the Todo item was created.</param>
 /// <param name="updated">The date and time when the Todo item was last updated.</param>
-public class TodoModel(Guid id, string name, TodoStatus status, DateTime created, DateTime? updated = null) : BaseModel(id, created, updated)
+public class TodoModel(Guid id, string name, TodoStatus status, DateTime created, DateTime updated) : BaseModel(id, created, updated)
 {
     /// <summary>
     /// The display name of the Todo item.

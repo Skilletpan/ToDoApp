@@ -27,7 +27,7 @@ public partial class Home(ITodoService todoService, ISnackbar snackbar)
         { "Name", todo => todo.Name },
         { "Status", todo => todo.Status },
         { "Created", todo => todo.Created },
-        { "Changed", todo => todo.Changed }
+        { "Changed", todo => todo.Updated }
     };
 
     /// <summary>
